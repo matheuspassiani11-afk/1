@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matheus Passiani</title>
+<meta name="claude:search" content="Portfólio pessoal de desenvolvedor em tema escuro: apresentação, habilidades, dois jogos web para jogar (um de cartas e batalha, um 3D de mergulho) e contato. Tem uma pequena animação de arena no topo. Também chamado de site pessoal ou currículo online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1021; --surface: #151a3a; --line: #272d5a;
+  --text: #e8e9f4; --muted: #a0a5c8; --gold: #f5b63c; --teal: #46d3c2;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.6 var(--body); overflow-x: hidden; }
+a { color: var(--gold); text-underline-offset: 3px; }
+a:hover { color: var(--text); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 3px; }
+.wrap { width: min(1080px, 100% - 2rem); margin-inline: auto; }
+p { margin: 0 0 1rem; max-width: 62ch; text-wrap: pretty; }
+.muted { color: var(--muted); }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.top { position: sticky; top: 0; z-index: 5; background: rgba(13,16,33,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; gap: .5rem 2rem; justify-content: space-between; align-items: center; padding-block: .85rem; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; white-space: nowrap; }
+nav { display: flex; gap: 1.25rem; overflow-x: auto; }
+nav a { color: var(--muted); text-decoration: none; font-weight: 500; white-space: nowrap; }
+nav a:hover { color: var(--gold); }
+@media (max-width: 480px) { .brand { display: none; } nav { width: 100%; justify-content: space-between; } }
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#topo">Matheus Passiani</a>
+    <nav aria-label="Seções">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#processo">Processo</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+<style>
+.hero { padding-block: clamp(2rem, 6vw, 4.5rem) 2.5rem; background: radial-gradient(60% 50% at 15% 0%, rgba(70,211,194,.13), transparent 70%), radial-gradient(50% 45% at 90% 10%, rgba(245,182,60,.10), transparent 70%); }
+.hero h1 { background: linear-gradient(100deg, #fff 30%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; font-family: var(--display); font-weight: 800; font-size: clamp(2.6rem, 10vw, 7rem); line-height: .95; letter-spacing: -.035em; margin: 0 0 1.25rem; overflow-wrap: anywhere; text-wrap: balance; }
+.role { font-family: var(--display); font-weight: 600; color: var(--teal); font-size: clamp(1rem, 2.2vw, 1.25rem); margin: 0 0 1rem; }
+.lead { font-size: clamp(1.1rem, 2.4vw, 1.4rem); max-width: 34em; margin: 0 0 1.5rem; }
+.btn { display: inline-block; background: var(--gold); color: #1a1405; font-weight: 600; text-decoration: none; padding: .7rem 1.4rem; border-radius: 6px; border: 0; font: inherit; font-weight: 600; cursor: pointer; transition: transform .15s, background .15s; }
+.btn:hover { background: #ffd06b; color: #1a1405; transform: translateY(-2px); }
+.btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+.btn.ghost:hover { background: var(--gold); }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.arena { margin-top: clamp(2rem, 5vw, 3.5rem); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 20px 50px -20px rgba(70,211,194,.25); }
+.arena canvas { display: block; width: 100%; height: 210px; }
+</style>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Matheus Passiani</h1>
+      <p class="role">Técnico em Desenvolvimento de Sistemas</p>
+      <p class="lead">Crio jogos e sites com HTML, CSS e JavaScript.</p>
+      <div class="actions">
+        <a class="btn" href="#projetos">Ver projetos</a>
+        <a class="btn ghost" href="#contato">Falar comigo</a>
+      </div>
+      <div class="arena" aria-hidden="true"><canvas id="arena"></canvas></div>
+    </div>
+  </div>
+
+<style>
+section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--line); }
+section h2::before { content: ""; display: block; width: 2.5rem; height: 4px; border-radius: 2px; background: var(--gold); margin-bottom: .9rem; }
+section h2 { font-family: var(--display); font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.02em; line-height: 1.1; margin: 0 0 1.75rem; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-top: 1.75rem; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+.stat b { display: block; font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--gold); }
+.stat span { color: var(--muted); font-size: .95rem; }
+.sub { margin: 2rem 0 .9rem; font-size: 1.15rem; color: var(--teal); }
+.focus { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+.focus div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.2rem; }
+.focus b { display: block; font-weight: 600; margin-bottom: .2rem; }
+.focus span { color: var(--muted); }
+.principles { margin: 0; padding-left: 1.1rem; color: var(--muted); }
+.principles li { margin-bottom: .3rem; }
+.principles li::marker { color: var(--gold); }
+.badge { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #1a1405; background: var(--teal); border-radius: 999px; padding: .1rem .7rem; margin-bottom: .6rem; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; counter-reset: s; }
+.steps li { counter-increment: s; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; }
+.steps li::before { content: counter(s, decimal-leading-zero); display: block; font-family: var(--display); font-weight: 800; font-size: 1.6rem; color: var(--teal); margin-bottom: .25rem; }
+.steps b { display: block; font-weight: 600; margin-bottom: .2rem; }
+.steps span { color: var(--muted); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s, transform .6s; }
+.reveal.in { opacity: 1; transform: none; }
+.totop { position: fixed; right: 1rem; bottom: 1rem; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--gold); font-size: 1.2rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.totop.show { opacity: 1; pointer-events: auto; }
+</style>
+  <section id="sobre">
+    <div class="wrap">
+      <h2>Sobre</h2>
+      <p>Estou no 3º ano do técnico em Desenvolvimento de Sistemas. Gosto de transformar ideias em coisas que funcionam no navegador, principalmente jogos.</p>
+      <p class="muted">Aprendo fazendo: cada projeto abaixo começou como uma ideia e foi evoluindo por versões.</p>
+      <div class="stats">
+        <div class="stat"><b>3</b><span>jogos criados</span></div>
+        <div class="stat"><b>2</b><span>no ar para jogar</span></div>
+        <div class="stat"><b>1</b><span>jogo em 3D</span></div>
+        <div class="stat"><b>0</b><span>bibliotecas na Arena</span></div>
+      </div>
+      <h3 class="sub">O que eu faço</h3>
+      <div class="focus">
+        <div><b>Jogos 2D</b><span>Lógica, IA de adversário, economia e progressão, em Canvas e DOM.</span></div>
+        <div><b>Jogos 3D</b><span>Cenas, câmera, colisão e desempenho no navegador com Three.js.</span></div>
+        <div><b>Sites</b><span>Páginas responsivas, acessíveis e leves, sem excesso de dependências.</span></div>
+      </div>
+      <h3 class="sub">Princípios</h3>
+      <ul class="principles">
+        <li>Código simples e fácil de mexer.</li>
+        <li>Funciona no computador e no celular.</li>
+        <li>Primeiro joga, depois melhora.</li>
+      </ul>
+    </div>
+  </section>
+
+<style>
+h3 { font-family: var(--display); font-weight: 700; font-size: 1.5rem; line-height: 1.15; margin: 0 0 .5rem; letter-spacing: -.01em; }
+.feature { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding: clamp(1.25rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 1.5rem; transition: border-color .2s, transform .2s; }
+.feature:hover { border-color: var(--gold); transform: translateY(-3px); }
+.tags { margin: .5rem 0 1rem; }
+.tag { display: inline-block; font-size: .875rem; color: var(--gold); border: 1px solid var(--line); border-radius: 999px; padding: .1rem .7rem; margin: 0 .4rem .4rem 0; }
+.feature ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .9rem; }
+.feature li { padding-left: 1rem; border-left: 2px solid var(--gold); }
+.feature li b { display: block; font-weight: 600; }
+.feature li span { color: var(--muted); }
+@media (min-width: 760px) { .feature { grid-template-columns: 1.1fr 1fr; gap: 3rem; } }
+</style>
+  <section id="projetos">
+    <div class="wrap">
+      <h2>Projetos</h2>
+
+      <div class="feature">
+        <div>
+          <h3>Arena dos Reis</h3>
+          <p>Jogo de batalha com cartas inspirado em jogos de arena. Feito só com HTML, CSS e JavaScript, sem bibliotecas.</p>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          <a class="btn" data-game="arena" href="https://claude.ai/artifact/NNq3TKrex9XjRs5D8Tdc2W" target="_blank" rel="noopener">Jogar Arena dos Reis</a>
+        </div>
+        <ul>
+          <li><b>Adversário com IA</b><span>O computador joga contra o seu deck.</span></li>
+          <li><b>Baús e evolução de cartas</b><span>Evoluir custa ouro e cópias da carta, que vêm dos baús.</span></li>
+          <li><b>10 cartas novas</b><span>Tropas, feitiços e construções.</span></li>
+          <li><b>Menu de testes</b><span>Painel protegido por senha para dar ouro e invocar baús.</span></li>
+        </ul>
+      </div>
+
+      <div class="feature">
+        <div>
+          <h3>Abismo</h3>
+          <p>Jogo 3D de mergulho na Fossa das Marianas. Desça de 6.000 m até 10.935 m desviando de minas e cristais e coletando orbes bioluminescentes.</p>
+          <div class="tags"><span class="tag">Three.js</span><span class="tag">3D no navegador</span><span class="tag">JavaScript</span></div>
+          <a class="btn" data-game="abismo" href="https://claude.ai/artifact/M1W7as2k8wUFjyT8D2VRz5" target="_blank" rel="noopener">Jogar Abismo</a>
+        </div>
+        <ul>
+          <li><b>Descida por zonas</b><span>Medidor de profundidade e mudança de zona durante a partida.</span></li>
+          <li><b>Pontos e combo</b><span>Orbes em sequência aumentam a pontuação.</span></li>
+          <li><b>Casco com 3 vidas</b><span>Cada colisão gasta um ponto do casco.</span></li>
+          <li><b>Telas completas</b><span>Início, fim com melhor pontuação e botão de som.</span></li>
+        </ul>
+      </div>
+
+      <div class="feature">
+        <div>
+          <span class="badge">Em desenvolvimento</span>
+          <h3>Alto Vale</h3>
+          <p>Jogo de tiro em primeira pessoa no navegador, em construção. A meta é publicá-lo em uma plataforma de jogos online.</p>
+          <div class="tags"><span class="tag">Three.js</span><span class="tag">FPS</span><span class="tag">JavaScript</span></div>
+        </div>
+        <ul>
+          <li><b>Primeira pessoa em 3D</b><span>Cenário de vale renderizado direto no navegador.</span></li>
+          <li><b>Funciona no celular</b><span>Já existe uma versão de teste para toque.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+<style>
+.skills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.skills li { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .4rem 1.1rem; font-weight: 500; transition: border-color .2s, color .2s; }
+.skills li:hover { border-color: var(--teal); color: var(--teal); }
+</style>
+  <section id="habilidades">
+    <div class="wrap">
+      <h2>Habilidades</h2>
+      <ul class="skills">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Three.js</li><li>Canvas 2D</li><li>Design de jogos</li>
+      </ul>
+    </div>
+  </section>
+
+<style></style>
+  <section id="processo">
+    <div class="wrap">
+      <h2>Como eu trabalho</h2>
+      <ol class="steps">
+        <li><b>Ideia</b><span>Defino o que o jogo ou site precisa fazer, em poucas linhas.</span></li>
+        <li><b>Protótipo</b><span>Monto uma versão simples que já roda no navegador.</span></li>
+        <li><b>Teste</b><span>Jogo, acho o que está ruim e ajusto, inclusive no celular.</span></li>
+        <li><b>Evolução</b><span>Adiciono cartas, zonas, gráficos e telas em versões novas.</span></li>
+      </ol>
+    </div>
+  </section>
+
+<style>
+.contact-list { display: flex; flex-wrap: wrap; gap: .75rem 2rem; font-size: 1.15rem; margin-bottom: 1.25rem; }
+#copy-msg { margin-left: .75rem; color: var(--teal); }
+</style>
+  <section id="contato">
+    <div class="wrap">
+      <h2>Contato</h2>
+      <div class="contact-list" id="contact-list"></div>
+      <button class="btn ghost" id="copy-btn" type="button">Copiar e-mail</button><span id="copy-msg" role="status"></span>
+    </div>
+  </section>
+</main>
+
+<style>
+footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .95rem; }
+</style>
+<footer>
+  <div class="wrap">© <span id="ano"></span> Matheus Passiani</div>
+</footer>
+<button class="totop" id="totop" type="button" aria-label="Voltar ao topo">↑</button>
+
+<script>
+/* Contato: preencha github e linkedin com o link completo; campos vazios não aparecem. */
+var CONTACT = { email: "matheuspassiani11@gmail.com", github: "", linkedin: "https://www.linkedin.com/in/matheus-passiani-61b314364/" };
+
+(function () {
+  var secs = document.querySelectorAll(".feature, .stat, .focus div, .steps li, .skills li");
+  secs.forEach(function (e) { e.classList.add("reveal"); });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } });
+    }, { threshold: 0.1 });
+    secs.forEach(function (e) { io.observe(e); });
+  } else secs.forEach(function (e) { e.classList.add("in"); });
+  var t = document.getElementById("totop");
+  window.addEventListener("scroll", function () { t.classList.toggle("show", window.scrollY > 600); });
+  t.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: "smooth" }); });
+})();
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+(function () {
+  var items = ['<a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a>'];
+  if (CONTACT.github) items.push('<a href="' + CONTACT.github + '" target="_blank" rel="noopener">GitHub</a>');
+  if (CONTACT.linkedin) items.push('<a href="' + CONTACT.linkedin + '" target="_blank" rel="noopener">LinkedIn</a>');
+  document.getElementById("contact-list").innerHTML = items.join("");
+
+  var msg = document.getElementById("copy-msg");
+  document.getElementById("copy-btn").addEventListener("click", function () {
+    var ok = function () { msg.textContent = "E-mail copiado!"; setTimeout(function () { msg.textContent = ""; }, 2500); };
+    var fail = function () { msg.textContent = "Copie manualmente: " + CONTACT.email; };
+    try { navigator.clipboard.writeText(CONTACT.email).then(ok, fail); } catch (e) { fail(); }
+  });
+})();
+
+/* Arena: 3 torres por lado (rei no meio, 2 princesas nas pontes). As equipes andam pelas pontes, lutam e atacam as torres. */
+(function () {
+  var canvas = document.getElementById("arena");
+  var ctx = canvas.getContext("2d");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = 0, H = 210, dpr = 1;
+  var units = [], sparks = [], timer = 0, side = 0;
+  var TEAL = "#46d3c2", GOLD = "#f5b63c";
+  var PX = 92, KX = 34;               // x da torre princesa e do rei
+  var flash = { 0: [0, 0, 0], 1: [0, 0, 0] }; // [princesa de cima, princesa de baixo, rei]
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = canvas.clientWidth;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function lanes() { return [H * 0.25, H * 0.75]; }
+  function spawn() {
+    var l = lanes(), lane = Math.floor(Math.random() * 2);
+    var team = side % 2; side++;
+    units.push({ x: team === 0 ? PX + 22 : W - PX - 22, y: l[lane] + (Math.random() * 8 - 4), lane: lane, dir: team === 0 ? 1 : -1, team: team, v: 38 + Math.random() * 22, r: 4 + Math.random() * 2 });
+  }
+  function burst(x, y) {
+    for (var i = 0; i < 7; i++) {
+      var a = Math.random() * Math.PI * 2;
+      sparks.push({ x: x, y: y, vx: Math.cos(a) * 40, vy: Math.sin(a) * 40, life: 0.4 });
+    }
+  }
+  function step(dt) {
+    timer -= dt;
+    if (timer <= 0) { spawn(); timer = 0.55 + Math.random() * 0.45; }
+    var i, j;
+    for (i = 0; i < units.length; i++) units[i].x += units[i].dir * units[i].v * dt;
+    for (i = 0; i < units.length; i++) {
+      var a = units[i];
+      if (a.dead) continue;
+      for (j = i + 1; j < units.length; j++) {
+        var b = units[j];
+        if (b.dead || a.team === b.team || a.lane !== b.lane) continue;
+        if (Math.abs(a.x - b.x) < 9) { a.dead = b.dead = true; burst((a.x + b.x) / 2, a.y); break; }
+      }
+      if (a.dead) continue;
+      var hitR = a.team === 0 && a.x > W - PX - 16, hitL = a.team === 1 && a.x < PX + 16;
+      if (hitR || hitL) {
+        var enemy = a.team === 0 ? 1 : 0;
+        a.dead = true;
+        flash[enemy][a.lane] = 0.25;
+        if (Math.random() < 0.3) flash[enemy][2] = 0.25;
+        burst(a.x, a.y);
+      }
+    }
+    units = units.filter(function (u) { return !u.dead; });
+    sparks.forEach(function (s) { s.x += s.vx * dt; s.y += s.vy * dt; s.life -= dt; });
+    sparks = sparks.filter(function (s) { return s.life > 0; });
+    for (var t = 0; t < 2; t++) for (var k = 0; k < 3; k++) flash[t][k] = Math.max(0, flash[t][k] - dt);
+  }
+  function tower(x, y, color, lit, king) {
+    var w = king ? 38 : 28, h = king ? 56 : 40;
+    ctx.globalAlpha = lit ? 0.95 : 0.88;
+    ctx.fillStyle = lit ? "#ffffff" : color;
+    ctx.fillRect(x - w / 2, y - h / 2, w, h);
+    ctx.beginPath();
+    var t = y - h / 2, lft = x - w / 2, rgt = x + w / 2;
+    ctx.moveTo(lft, t); ctx.lineTo(lft, t - 9); ctx.lineTo(lft + w / 4, t - 4); ctx.lineTo(x, t - 11);
+    ctx.lineTo(rgt - w / 4, t - 4); ctx.lineTo(rgt, t - 9); ctx.lineTo(rgt, t);
+    ctx.closePath(); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "rgba(13,16,33,.55)";           // porta
+    ctx.fillRect(x - 4, y + h / 2 - 11, 8, 11);
+    if (king) { ctx.fillStyle = "rgba(13,16,33,.55)"; ctx.fillRect(x - 3, y - 12, 6, 6); }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#121740"; ctx.fillRect(0, 0, W, H);
+    var mid = W / 2, l = lanes(), k;
+    ctx.fillStyle = "#1d2b6b"; ctx.fillRect(mid - 22, 0, 44, H);
+    ctx.fillStyle = "#3a3f78";
+    for (k = 0; k < 2; k++) ctx.fillRect(mid - 26, l[k] - 11, 52, 22);
+    ctx.strokeStyle = "#272d5a"; ctx.lineWidth = 1; ctx.setLineDash([4, 6]);
+    for (k = 0; k < 2; k++) { ctx.beginPath(); ctx.moveTo(PX, l[k]); ctx.lineTo(W - PX, l[k]); ctx.stroke(); }
+    ctx.setLineDash([]);
+    for (k = 0; k < 2; k++) {
+      tower(PX, l[k], TEAL, flash[0][k] > 0, false);
+      tower(W - PX, l[k], GOLD, flash[1][k] > 0, false);
+    }
+    tower(KX, H / 2, TEAL, flash[0][2] > 0, true);
+    tower(W - KX, H / 2, GOLD, flash[1][2] > 0, true);
+    units.forEach(function (u) {
+      ctx.fillStyle = u.team === 0 ? TEAL : GOLD;
+      ctx.beginPath(); ctx.arc(u.x, u.y, u.r, 0, Math.PI * 2); ctx.fill();
+    });
+    sparks.forEach(function (s) {
+      ctx.globalAlpha = Math.max(0, s.life / 0.4);
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(s.x - 1.5, s.y - 1.5, 3, 3);
+    });
+    ctx.globalAlpha = 1;
+  }
+  var last = 0;
+  function frame(t) {
+    var dt = Math.min((t - last) / 1000, 0.05); last = t;
+    step(dt); draw(); requestAnimationFrame(frame);
+  }
+  resize();
+  for (var n = 0; n < 160; n++) step(0.016);
+  draw();
+  window.addEventListener("resize", function () { resize(); draw(); });
+  if (!reduce) requestAnimationFrame(function (t) { last = t; frame(t); });
+})();
+</script>
+</body>
+</html>
